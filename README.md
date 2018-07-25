@@ -2,7 +2,8 @@
   <img width="520" height="200" src="logo.jpg">
 </p>
 
-# [OrangeFox Site](https://mryacha.github.io/OrangeFox-Site/)
+<a href="https://sourceforge.net/projects/orangefox/files"><img alt="Download OrangeFox" src="https://a.fsdn.com/con/app/sf-download-button" width=276 height=48 srcset="https://a.fsdn.com/con/app/sf-download-button?button_size=2x 2x"></a>
+
 ---------------
 ## Automatically downloads only Xiaomi Redmi Note 4X(mido) files, if you want to build for other devices, you will need to copy files manually ##
 
