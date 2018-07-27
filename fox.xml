@@ -12,7 +12,7 @@
 
 <!-- Add forked projects -->
     <project name="Recovery" path="bootable/recovery" remote="fox" revision="master" />
-    <project name="Vendor" path="vendor/fox" remote="fox" revision="fox_8.1" />
+    <project name="Vendor" path="vendor/recovery" remote="fox" revision="fox_8.1" />
     <project name="Build" path="build/make" remote="fox" revision="fox_8.1" >
         <copyfile src="core/root.mk" dest="Makefile" />
         <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
