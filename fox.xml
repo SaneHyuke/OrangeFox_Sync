@@ -9,7 +9,7 @@
 <!-- Remove unused projects -->
     <remove-project name="platform/bootable/recovery" />
     <remove-project name="android_build"/>
-    <remove-project name="f2fs-tools"/>
+    <remove-project name="android_external_f2fs-tools"/>
 
 <!-- Add forked projects -->
     <project name="Recovery" path="bootable/recovery" remote="fox" revision="master" />
@@ -23,7 +23,7 @@
         <linkfile src="target" dest="build/target" />
         <linkfile src="tools" dest="build/tools" />
     </project>
-    <project name="f2fs-tools" path="external/f2fs-tools" remote="fox" revision="fox_8.1">
+    <project name="f2fs-tools" path="external/f2fs-tools" remote="fox" revision="fox_8.1"/>
 
 <!-- The following directories are actually needed from android_frameworks_base (for FBE decryption)
      * frameworks/base/core/java/android/content   (~4MB)
