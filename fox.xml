@@ -4,7 +4,7 @@
 <!-- OrangeFox Recovery Project Manifest -->
 <!-- Oreo | 2018 -->
 
-<remote name="fox" fetch="https://gitlab.com/OrangeFox/" />
+<remote name="fox" fetch="https://gitlab.com/OrangeFox/" revision="refs/tags/R8.1" />
 
 <!-- Remove unused projects -->
     <remove-project name="platform/bootable/recovery" />
@@ -12,9 +12,9 @@
     <remove-project name="android_external_f2fs-tools"/>
 
 <!-- Add forked projects -->
-    <project name="Recovery" path="bootable/recovery" remote="fox" revision="master" />
-    <project name="Vendor" path="vendor/recovery" remote="fox" revision="fox_8.1" />
-    <project name="Build" path="build/make" remote="fox" revision="fox_8.1" >
+    <project name="Recovery" path="bootable/recovery" remote="fox" />
+    <project name="Vendor" path="vendor/recovery" remote="fox" />
+    <project name="Build" path="build/make" remote="fox" >
         <copyfile src="core/root.mk" dest="Makefile" />
         <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
         <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
@@ -23,7 +23,7 @@
         <linkfile src="target" dest="build/target" />
         <linkfile src="tools" dest="build/tools" />
     </project>
-    <project name="f2fs-tools" path="external/f2fs-tools" remote="fox" revision="fox_8.1"/>
+    <project name="f2fs-tools" path="external/f2fs-tools" remote="fox" />
 
 <!-- The following directories are actually needed from android_frameworks_base (for FBE decryption)
      * frameworks/base/core/java/android/content   (~4MB)
@@ -34,8 +34,8 @@
     </project> />
 
 <!-- Mido device -->
-    <project name="Devices/mido" path="device/xiaomi/mido" remote="fox" revision="fox_8.1" />
-    <project name="Kernels/mido" path="kernel/xiaomi/mido" remote="fox" revision="of" />
+    <project name="Devices/mido" path="device/xiaomi/mido" remote="fox" />
+    <project name="Kernels/mido" path="kernel/xiaomi/mido" remote="fox" />
 
 <!-- qcom -->
     <project path="device/qcom/common" name="TeamWin/android_device_qcom_common" remote="github" revision="android-8.0" />
