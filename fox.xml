@@ -4,7 +4,7 @@
 <!-- OrangeFox Recovery Project Manifest -->
 <!-- Oreo | 2018 -->
 
-<remote name="fox" fetch="https://gitlab.com/OrangeFox/" revision="refs/tags/R8.1" />
+<remote name="fox" fetch="https://gitlab.com/OrangeFox/" revision="refs/tags/R8.2" />
 
 <!-- Remove unused projects -->
     <remove-project name="platform/bootable/recovery" />
