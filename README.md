@@ -7,7 +7,6 @@
 <a title="Crowdin" target="_blank" href="https://crowdin.com/project/orangefox"><img src="https://d322cqt584bo4o.cloudfront.net/orangefox/localized.svg"></a>
 
 ---------------
-## Automatically downloads only Xiaomi Redmi Note 4X(mido) files, if you want to build for other devices, you will need to copy files manually ##
 
 ## Prepare to build ##
 

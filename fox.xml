@@ -4,7 +4,7 @@
 <!-- OrangeFox Recovery Project Manifest -->
 <!-- Oreo | 2018 -->
 
-<remote name="fox" fetch="https://gitlab.com/OrangeFox/" revision="refs/tags/R8.2" />
+<remote name="fox" fetch="https://gitlab.com/OrangeFox/" revision="refs/tags/R8.3" />
 
 <!-- Remove unused projects -->
     <remove-project name="platform/bootable/recovery" />
@@ -34,10 +34,6 @@
         <linkfile src="core/java/android/content" dest="frameworks/base/core/java/android/content" />
         <linkfile src="core/java/android/security" dest="frameworks/base/core/java/android/security" />
     </project> />
-
-<!-- Mido device -->
-    <project name="Devices/mido" path="device/xiaomi/mido" remote="fox" />
-    <project name="Kernels/mido" path="kernel/xiaomi/mido" remote="fox" />
 
 <!-- qcom -->
     <project path="device/qcom/common" name="TeamWin/android_device_qcom_common" remote="github" revision="android-8.0" />
