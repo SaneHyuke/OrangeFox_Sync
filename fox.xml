@@ -25,7 +25,6 @@
         <linkfile src="tools" dest="build/tools" />
     </project>
     <project name="f2fs-tools" path="external/f2fs-tools" remote="fox" />
-    <project name="Manifest" path="Manifest" remote="fox" />
 
 <!-- The following directories are actually needed from android_frameworks_base (for FBE decryption)
      * frameworks/base/core/java/android/content   (~4MB)
