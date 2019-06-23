@@ -2,9 +2,9 @@
 <manifest>
 
 <!-- OrangeFox Recovery Manifest -->
-<!-- Oreo | 2018-2019 | R9.0 -->
+<!-- Oreo | 2018-2019 | R10.0 -->
 
-<remote name="fox" fetch="https://gitlab.com/OrangeFox/" revision="refs/tags/R9.0" />
+<remote name="fox" fetch="https://gitlab.com/OrangeFox/" revision="refs/tags/R10.0" />
 
 <!-- Remove unused projects -->
     <remove-project name="platform/bootable/recovery" />
