@@ -14,7 +14,7 @@
     <remove-project name="platform/external/dlmalloc"/>    
 
 <!-- Add forked projects -->
-    <project name="bootable/recovery" path="bootable/recovery" remote="fox" revision="master" />
+    <project name="bootable/recovery" path="bootable/recovery" remote="fox" revision="fox_9.0" />
     <project name="vendor/recovery" path="vendor/recovery" remote="fox" revision="master" />
     <project name="build/make" path="build/make" revision="fox_8.1" remote="fox" >
         <copyfile src="core/root.mk" dest="Makefile" />
