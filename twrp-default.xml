@@ -15,9 +15,8 @@
     <remote name="github"
             fetch="https://github.com"/>
 
-    <!-- We need the OrangeFox/TeamWin forks of these repos -->
+    <!-- We need the OrangeFox forks of these repos -->
     <remove-project name="platform/bionic"/>
-    <remove-project name="platform/bootable/recovery"/>
     <remove-project name="platform/build" />
     <remove-project name="platform/build/soong" />
     <remove-project name="platform/cts" />
@@ -28,18 +27,12 @@
     <remove-project name="platform/external/zstd" />
     <remove-project name="platform/frameworks/hardware/interfaces" />
     <remove-project name="platform/hardware/interfaces"/>
-    <remove-project name="platform/system/core" />
     <remove-project name="platform/system/extras"/>
     <remove-project name="platform/system/libhidl" />
     <remove-project name="platform/system/security" />
     <remove-project name="platform/system/sepolicy" />
     <remove-project name="platform/system/update_engine" />
     <remove-project name="platform/system/vold" />
-    <remove-project name="platform/packages/modules/Connectivity" />
-    <remove-project name="platform/external/libfuse" />
-
-    <!-- Recovery lives in OrangeFox's own bootable/Recovery fork -->
-    <project path="bootable/recovery" name="bootable/Recovery" remote="OrangeFox" revision="fox_16.0"/>
 
     <!-- OrangeFox in-house forks of the TWRP build system -->
     <project path="build/make" name="build/make" remote="OrangeFox" revision="fox_16.0">
@@ -63,7 +56,6 @@
     <project path="external/zstd" name="external/zstd" remote="OrangeFox" revision="fox_16.0"/>
     <project path="frameworks/hardware/interfaces" name="frameworks/hardware/interfaces" remote="OrangeFox" revision="fox_16.0"/>
     <project path="hardware/interfaces" name="hardware/interfaces" remote="OrangeFox" revision="fox_16.0" />
-    <project path="system/core" name="system/core" remote="OrangeFox" revision="fox_16.0"/>
     <project path="system/libhidl" name="system/libhidl" remote="OrangeFox" revision="fox_16.0"/>
     <project path="system/sepolicy" name="system/sepolicy" remote="OrangeFox" revision="fox_16.0"/>
     <project path="system/security" name="system/security" remote="OrangeFox" revision="fox_16.0"/>
@@ -71,9 +63,8 @@
     <project path="system/vold" name="system/vold" remote="OrangeFox" revision="fox_16.0"/>
     <project path="system/extras" name="system/extras" remote="OrangeFox" revision="fox_16.0"/>
 
-    <!-- OrangeFox vendor build system -->
+    <!-- TWRP vendor build system -->
     <project path="vendor/twrp" name="vendor/twrp" remote="OrangeFox" revision="fox_16.0" />
-    <project path="vendor/recovery" name="vendor/recovery" remote="OrangeFox" revision="fox_16.0" />
 
     <!-- Include fake OMAPI for the recovery -->
     <project name="external/se_omapi" path="external/se_omapi" remote="OrangeFox" revision="fox_16.0" />
@@ -99,42 +90,8 @@
     <!-- Include external Magisk repo for repack binaries -->
     <project path="external/magisk-prebuilt" name="external_magisk-prebuilt" remote="TeamWin" revision="android-12.1"/>
 
-    <!-- OrangeFox remote access page -->
-    <project path="packages/modules/Connectivity"
-         name="packages/modules/Connectivity"
-         remote="OrangeFox"
-         revision="fox_16.0"/>
-
-    <!-- Build ttyd from source -->
-    <project path="external/libuv"
-         name="external/libuv"
-         remote="OrangeFox"
-         revision="fox_16.0"/>
-
-    <project path="external/json-c"
-         name="external/json-c"
-         remote="OrangeFox"
-         revision="fox_16.0"/>
-
-    <project path="external/ttyd"
-         name="external/ttyd"
-         remote="OrangeFox"
-         revision="fox_16.0"/>
-
-    <project path="external/libwebsockets"
-         name="external/libwebsockets"
-         remote="OrangeFox"
-         revision="fox_16.0"/>
-
-    <project path="external/rclone"
-         name="external/rclone"
-         remote="OrangeFox"
-         revision="fox_16.0"/>
-
-    <project path="external/libfuse"
-         name="external/libfuse"
-         remote="OrangeFox"
-         revision="fox_16.0"/>
+    <!-- OrangeFox-specific projects, removals and reference device trees -->
+    <include name="fox.xml"/>
 
     <!-- LAST: Remove unused projects for minimal manifest -->
     <include name="remove-minimal.xml"/>
