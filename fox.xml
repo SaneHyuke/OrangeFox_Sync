@@ -47,6 +47,18 @@
     <!-- libfuse -->
     <project path="external/libfuse" name="external/libfuse" remote="OrangeFox" revision="fox_16.0"/>
 
+    <!-- Terminal emulator (libvterm) for the recovery's in-UI terminal.
+         OrangeFox fork: upstream neovim/libvterm + a Soong Android.bp. -->
+    <project path="external/libvterm" name="external/libvterm" remote="OrangeFox" revision="fox_16.0"/>
+
+    <!-- WLAN support: wpa_supplicant_8 (OF_ENABLE_WLAN) and dnsmasq for the WiFi-AP
+         DHCP server (OF_WLAN_AP). OrangeFox-pinned snapshots of AOSP; these replace the
+         stock AOSP copies so the revision is fixed and patchable. -->
+    <remove-project name="platform/external/wpa_supplicant_8"/>
+    <project path="external/wpa_supplicant_8" name="external/wpa_supplicant_8" remote="OrangeFox" revision="fox_16.0"/>
+    <remove-project name="platform/external/dnsmasq"/>
+    <project path="external/dnsmasq" name="external/dnsmasq" remote="OrangeFox" revision="fox_16.0"/>
+
     <!-- Reference device trees (examples; add your own via a local manifest) -->
     <project path="device/xiaomi/mondrian" name="device/mondrian" remote="OrangeFox" revision="fox_16.0"/>
     <project path="device/xiaomi/sm84xx-common" name="device/sm84xx-common" remote="OrangeFox" revision="fox_16.0"/>
