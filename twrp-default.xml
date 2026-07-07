@@ -12,11 +12,6 @@
     <remote name="OrangeFox"
             fetch="https://gitlab.com/OrangeFox"/>
 
-    <!-- Legacy OrangeFox GitHub remote: kept ONLY for libmicrohttpd (being retired).
-         Remove this remote once external/libmicrohttpd is dropped. -->
-    <remote name="fox_16.0"
-            fetch="https://github.com/OrangeFox16"/>
-
     <remote name="github"
             fetch="https://github.com"/>
 
@@ -79,9 +74,6 @@
     <!-- OrangeFox vendor build system -->
     <project path="vendor/twrp" name="vendor/twrp" remote="OrangeFox" revision="fox_16.0" />
     <project path="vendor/recovery" name="vendor/recovery" remote="OrangeFox" revision="fox_16.0" />
-
-    <!-- Include libmicrohttpd for the recovery web server (being retired; still on GitHub) -->
-    <project name="android_external_libmicrohttpd" path="external/libmicrohttpd" remote="fox_16.0" revision="fox_16.0" />
 
     <!-- Include fake OMAPI for the recovery -->
     <project name="external/se_omapi" path="external/se_omapi" remote="OrangeFox" revision="fox_16.0" />
