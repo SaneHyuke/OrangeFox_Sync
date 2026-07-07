@@ -8,17 +8,19 @@
             fetch="https://github.com/LineageOS"
             review="https://review.lineageos.org"/>
 
-    <remote name="TWRP-A16"
-            fetch="https://github.com/TWRP-Test"/>
+    <!-- OrangeFox-owned sources (patched sources + in-house TWRP forks) -->
+    <remote name="OrangeFox"
+            fetch="https://gitlab.com/OrangeFox"/>
 
-    
+    <!-- Legacy OrangeFox GitHub remote: kept ONLY for libmicrohttpd (being retired).
+         Remove this remote once external/libmicrohttpd is dropped. -->
     <remote name="fox_16.0"
             fetch="https://github.com/OrangeFox16"/>
 
     <remote name="github"
             fetch="https://github.com"/>
 
-    <!-- We need the TeamWin forks of these repos -->
+    <!-- We need the OrangeFox/TeamWin forks of these repos -->
     <remove-project name="platform/bionic"/>
     <remove-project name="platform/bootable/recovery"/>
     <remove-project name="platform/build" />
@@ -29,7 +31,7 @@
     <remove-project name="platform/external/sqlite" />
     <remove-project name="platform/external/libchrome" />
     <remove-project name="platform/external/zstd" />
-    <remove-project name="platform/frameworks/hardware/interfaces" />        
+    <remove-project name="platform/frameworks/hardware/interfaces" />
     <remove-project name="platform/hardware/interfaces"/>
     <remove-project name="platform/system/core" />
     <remove-project name="platform/system/extras"/>
@@ -41,11 +43,11 @@
     <remove-project name="platform/packages/modules/Connectivity" />
     <remove-project name="platform/external/libfuse" />
 
-    <!-- TWRP lives in TeamWin repo -->
-    <project path="bootable/recovery" name="android_bootable_recovery" remote="TWRP-A16" revision="twrp-16.0"/>
+    <!-- Recovery lives in OrangeFox's own bootable/Recovery fork -->
+    <project path="bootable/recovery" name="bootable/Recovery" remote="OrangeFox" revision="fox_16.0"/>
 
-    <!-- Use TeamWin repos for full recovery compatibility -->
-    <project path="build/make" name="android_build" remote="TWRP-A16" revision="twrp-16.0">
+    <!-- OrangeFox in-house forks of the TWRP build system -->
+    <project path="build/make" name="build/make" remote="OrangeFox" revision="fox_16.0">
         <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
         <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
         <linkfile src="core" dest="build/core" />
@@ -53,35 +55,36 @@
         <linkfile src="target" dest="build/target" />
         <linkfile src="tools" dest="build/tools" />
     </project>
-    <project path="build/soong" name="android_build_soong" remote="TWRP-A16" revision="twrp-16.0">
+    <project path="build/soong" name="build/soong" remote="OrangeFox" revision="fox_16.0">
         <linkfile src="root.bp" dest="Android.bp" />
         <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
     </project>
-    <project path="bionic" name="android_bionic" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="cts" name="android_cts" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="external/icu" name="android_external_icu" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="external/libxml2" name="android_external_libxml2" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="external/sqlite" name="android_external_sqlite" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="external/libchrome" name="android_external_libchrome" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="external/zstd" name="android_external_zstd" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="frameworks/hardware/interfaces" name="android_frameworks_hardware_interfaces" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="hardware/interfaces" name="android_hardware_interfaces" remote="TWRP-A16" revision="twrp-16.0" />
-    <project path="system/core" name="android_system_core" remote="fox_16.0" revision="fox_16.0"/>
-    <project path="system/libhidl" name="android_system_libhidl" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="system/sepolicy" name="android_system_sepolicy" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="system/security" name="android_system_security" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="system/update_engine" name="android_system_update_engine" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="system/vold" name="android_system_vold" remote="TWRP-A16" revision="twrp-16.0"/>
-    <project path="system/extras" name="android_system_extras" remote="TWRP-A16" revision="twrp-16.0"/>
+    <project path="bionic" name="bionic" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="cts" name="cts" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/icu" name="external/icu" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libxml2" name="external/libxml2" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/sqlite" name="external/sqlite" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libchrome" name="external/libchrome" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/zstd" name="external/zstd" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="frameworks/hardware/interfaces" name="frameworks/hardware/interfaces" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="hardware/interfaces" name="hardware/interfaces" remote="OrangeFox" revision="fox_16.0" />
+    <project path="system/core" name="system/core" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="system/libhidl" name="system/libhidl" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="system/sepolicy" name="system/sepolicy" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="system/security" name="system/security" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="system/update_engine" name="system/update_engine" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="system/vold" name="system/vold" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="system/extras" name="system/extras" remote="OrangeFox" revision="fox_16.0"/>
 
-    <!-- Use TeamWin custom vendor repo for build system -->
-    <project path="vendor/twrp" name="android_vendor_twrp" remote="TWRP-A16" revision="twrp-16.0" />
+    <!-- OrangeFox vendor build system -->
+    <project path="vendor/twrp" name="vendor/twrp" remote="OrangeFox" revision="fox_16.0" />
+    <project path="vendor/recovery" name="vendor/recovery" remote="OrangeFox" revision="fox_16.0" />
 
-    <!-- Include libmicrohttpd for TWRP -->
+    <!-- Include libmicrohttpd for the recovery web server (being retired; still on GitHub) -->
     <project name="android_external_libmicrohttpd" path="external/libmicrohttpd" remote="fox_16.0" revision="fox_16.0" />
-    
-    <!-- Include fake OMAPI for TWRP -->
-    <project name="android_se_omapi" path="external/se_omapi" remote="TWRP-A16" revision="twrp-16.0" />
+
+    <!-- Include fake OMAPI for the recovery -->
+    <project name="external/se_omapi" path="external/se_omapi" remote="OrangeFox" revision="fox_16.0" />
 
     <!-- Include phh's treble repo for lptools support -->
     <project name="phhusson/vendor_lptools" path="external/lptools" remote="github" revision="master" />
@@ -106,41 +109,41 @@
 
     <!-- OrangeFox remote access page -->
     <project path="packages/modules/Connectivity"
-         name="android_packages_modules_Connectivity"
-         remote="fox_16.0"
+         name="packages/modules/Connectivity"
+         remote="OrangeFox"
          revision="fox_16.0"/>
-         
+
     <!-- Build ttyd from source -->
     <project path="external/libuv"
-         name="android_external_libuv"
-         remote="fox_16.0"
+         name="external/libuv"
+         remote="OrangeFox"
          revision="fox_16.0"/>
-         
+
     <project path="external/json-c"
-         name="android_external_json-c"
-         remote="fox_16.0"
+         name="external/json-c"
+         remote="OrangeFox"
          revision="fox_16.0"/>
-         
+
     <project path="external/ttyd"
-         name="android_external_ttyd"
-         remote="fox_16.0"
+         name="external/ttyd"
+         remote="OrangeFox"
          revision="fox_16.0"/>
-         
+
     <project path="external/libwebsockets"
-         name="android_external_libwebsockets"
-         remote="fox_16.0"
+         name="external/libwebsockets"
+         remote="OrangeFox"
          revision="fox_16.0"/>
 
     <project path="external/rclone"
-         name="android_external_rclone"
-         remote="fox_16.0"
+         name="external/rclone"
+         remote="OrangeFox"
          revision="fox_16.0"/>
 
     <project path="external/libfuse"
-         name="android_external_libfuse"
-         remote="fox_16.0"
+         name="external/libfuse"
+         remote="OrangeFox"
          revision="fox_16.0"/>
-    
+
     <!-- LAST: Remove unused projects for minimal manifest -->
     <include name="remove-minimal.xml"/>
 </manifest>
