@@ -9,14 +9,22 @@
 -->
 <manifest>
 
+    <!-- SSH remote for OrangeFox private repos (e.g. Testing/*).
+         Requires a GitLab account/key with access. -->
+    <remote name="OrangeFoxSSH"
+            fetch="ssh://git@gitlab.com/OrangeFox"/>
+
     <!-- Replace AOSP projects with their OrangeFox counterparts -->
     <remove-project name="platform/bootable/recovery" />
     <remove-project name="platform/system/core" />
     <remove-project name="platform/packages/modules/Connectivity" />
     <remove-project name="platform/external/libfuse" />
 
-    <!-- OrangeFox recovery (fork of TWRP's bootable/recovery) -->
-    <project path="bootable/recovery" name="bootable/Recovery" remote="OrangeFox" revision="fox_16.0"/>
+    <!-- OrangeFox recovery (fork of TWRP's bootable/recovery).
+         Currently sourced from the private Testing/Recovery repo over SSH.
+         To swap to the public repo later, use:
+           name="bootable/Recovery" remote="OrangeFox" (https)  -->
+    <project path="bootable/recovery" name="Testing/Recovery" remote="OrangeFoxSSH" revision="fox_16.0"/>
 
     <!-- OrangeFox vendor build system -->
     <project path="vendor/recovery" name="vendor/recovery" remote="OrangeFox" revision="fox_16.0"/>
