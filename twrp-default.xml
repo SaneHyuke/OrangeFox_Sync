@@ -90,6 +90,12 @@
     <!-- Include external Magisk repo for repack binaries -->
     <project path="external/magisk-prebuilt" name="external_magisk-prebuilt" remote="TeamWin" revision="android-12.1"/>
 
+    <!-- Qualcomm TWRP common tree: provides the qcom_decrypt / qcom_decrypt_fbe
+         modules (init.recovery.qcom_decrypt.rc) that start qseecomd + the keymaster/
+         keymint HALs in recovery. Required for FBE/FDE decryption on Qualcomm devices
+         (imported by the Xiaomi device trees' init.recovery.qcom.rc). -->
+    <project path="device/qcom/twrp-common" name="android_device_qcom_twrp-common" remote="TeamWin" revision="android-12.1"/>
+
     <!-- OrangeFox-specific projects, removals and reference device trees -->
     <include name="fox.xml"/>
 
