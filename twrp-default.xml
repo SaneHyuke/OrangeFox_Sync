@@ -104,8 +104,9 @@
     <!-- Qualcomm TWRP common tree: provides the qcom_decrypt / qcom_decrypt_fbe
          modules (init.recovery.qcom_decrypt.rc) that start qseecomd + the keymaster/
          keymint HALs in recovery. Required for FBE/FDE decryption on Qualcomm devices
-         (imported by the Xiaomi device trees' init.recovery.qcom.rc). -->
-    <project path="device/qcom/twrp-common" name="android_device_qcom_twrp-common" remote="TeamWin" revision="android-12.1"/>
+         (imported by the Xiaomi device trees' init.recovery.qcom.rc).
+         OrangeFox fork of TeamWin/android_device_qcom_twrp-common (android-14.1). -->
+    <project path="device/qcom/twrp-common" name="device/qcom-twrp-common" remote="OrangeFox" revision="fox_16.0"/>
 
     <!-- OrangeFox-specific projects, removals and reference device trees -->
     <include name="fox.xml"/>
