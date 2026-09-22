@@ -39,30 +39,59 @@ me fix it because I was found out!" message.
 
 
 ## Getting Started ##
-To get started with AOSP sources to build TWRP, you'll need to get familiar
-with [Git and Repo](https://source.android.com/source/using-repo.html).
+This branch builds OrangeFox Recovery on the Android 16 base. Set up a Linux
+Android build environment and install [Git and Repo](https://source.android.com/source/using-repo.html)
+before syncing.
 
-To initialize your local repository using the AOSP trees to build TWRP, use a command like this:
+The manifest manages the recovery, vendor trees, build-system forks, foxcli and
+its Rust dependencies, libvterm, and the Mondrian device and shared platform trees.
+All source remotes use public HTTPS: no private GitLab access, SSH keys, manual
+clones, or post-sync patches are required.
 
-    repo init -u https://gitlab.com/OrangeFox/Manifest.git -b fox_16.0
+### Sync the sources ###
 
-To initialize a shallow clone, which will save even more space, use a command like this:
+Start in an empty source directory:
 
-    repo init --depth=1 -u https://gitlab.com/OrangeFox/Manifest.git -b fox_16.0
+```bash
+mkdir orangefox_16
+cd orangefox_16
+repo init -u https://gitlab.com/OrangeFox/Manifest.git -b fox_16.0
+repo sync
+```
 
-Then to sync up:
+For a shallow checkout, add `--depth=1` to `repo init`. Subsequent source updates
+use `repo sync`.
 
-    repo sync
+### Build for Mondrian ###
 
-Then to setup the build:
+From the source directory, use Bash and select the included Mondrian product:
 
-     cd <source-dir>; export ALLOW_MISSING_DEPENDENCIES=true; . build/envsetup.sh; lunch twrp_<device>-bp2a-eng
+```bash
+export FOX_BUILD_DEVICE=mondrian
+source build/envsetup.sh
+lunch twrp_mondrian-bp2a-eng
+mka recoveryimage
+```
 
-The build target is dependent on the device, and should reflect the location of stock recovery on the device. Issue the build command that applies to your device:
+The recovery image is `out/target/product/mondrian/recovery.img` with the default
+output directory. Mondrian has a dedicated recovery partition; do not substitute
+`bootimage` or `vendorbootimage` for this target.
+
+This branch has no WLAN, web terminal, or NAS/cloud backup integration. The
+on-device terminal, foxcli, and USB video support are retained. Do not enable
+WLAN build variables or add the former network-service repositories.
+
+### Other devices ###
+
+Add the device tree and all its dependencies through a local manifest, then run
+`repo sync`. Set `FOX_BUILD_DEVICE` to the device codename before sourcing the
+build environment and use `lunch twrp_<device>-bp2a-eng`. The image target depends
+on where that device stores its recovery ramdisk:
+
 - Recovery partition: `mka recoveryimage`
 - Boot image ramdisk: `mka bootimage`
 - Vendor_boot image ramdisk: `mka vendorbootimage`
 
-### Special Notes for this branch
-- Device makefile in the device tree and dependencies file should use the "twrp" prefix.
+### Special Notes for this branch ###
+- Device product names must use the `twrp` prefix.
 - FDE decryption is not presently supported in this branch.
