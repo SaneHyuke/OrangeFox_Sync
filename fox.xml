@@ -12,6 +12,7 @@
     <!-- Replace AOSP projects with their OrangeFox counterparts -->
     <remove-project name="platform/bootable/recovery" />
     <remove-project name="platform/system/core" />
+    <remove-project name="platform/external/wpa_supplicant_8" />
 
     <!-- Public OrangeFox recovery (fork of TWRP's bootable/recovery) -->
     <project path="bootable/recovery" name="bootable/Recovery" remote="OrangeFox" revision="fox_16.0"/>
@@ -25,6 +26,12 @@
     <!-- Terminal emulator (libvterm) for the recovery's in-UI terminal.
          OrangeFox fork: upstream neovim/libvterm + a Soong Android.bp. -->
     <project path="external/libvterm" name="external/libvterm" remote="OrangeFox" revision="fox_16.0"/>
+
+    <project path="external/wpa_supplicant_8" name="platform/external/wpa_supplicant_8" remote="aosp" revision="android16-s2-release"/>
+    <project path="external/ttyd" name="external/ttyd" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libuv" name="external/libuv" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/json-c" name="external/json-c" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libwebsockets" name="external/libwebsockets" remote="OrangeFox" revision="fox_16.0"/>
 
     <!-- Mondrian device and shared Qualcomm platform configuration -->
     <project path="device/xiaomi/mondrian" name="device/mondrian" remote="OrangeFox" revision="fox_16.0"/>
