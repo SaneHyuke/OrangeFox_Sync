@@ -92,7 +92,6 @@
     <remove-project path="external/deqp-deps/glslang" />
     <remove-project path="external/deqp-deps/amber" />
     <remove-project path="external/dexmaker" />
-    <remove-project path="external/dnsmasq" />
     <remove-project path="external/doclava" />
     <remove-project path="external/dokka" />
     <remove-project path="external/downloader" />
