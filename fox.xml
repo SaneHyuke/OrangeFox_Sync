@@ -27,6 +27,19 @@
          OrangeFox fork: upstream neovim/libvterm + a Soong Android.bp. -->
     <project path="external/libvterm" name="external/libvterm" remote="OrangeFox" revision="fox_16.0"/>
 
+    <project path="external/libarchive" name="external/libarchive" remote="OrangeFox"
+             revision="9f1aa0d393d0bc7e74daae0eae647601623de58e"
+             upstream="refs/heads/fox_16.0"/>
+    <project path="external/libfuse3" name="external/libfuse3" remote="OrangeFox"
+             revision="68f54e5b849abb9cb56972ecba065bed655eadbe"
+             upstream="refs/heads/fox_16.0"/>
+    <project path="external/rclone" name="external/rclone" remote="OrangeFox"
+             revision="0abd62f74c1085f42c0e83bca8cb57975e5644ce"
+             upstream="refs/heads/fox_16.0"/>
+    <project path="prebuilts/fox-go" name="external/fox-go" remote="OrangeFox"
+             revision="992b0923ec0ae5bead17b84261aad7ee79cee912"
+             upstream="refs/heads/fox_16.0"/>
+
     <project path="external/wpa_supplicant_8" name="platform/external/wpa_supplicant_8" remote="aosp" revision="android16-s2-release"/>
     <project path="external/ttyd" name="external/ttyd" remote="OrangeFox" revision="fox_16.0"/>
     <project path="external/libuv" name="external/libuv" remote="OrangeFox" revision="fox_16.0"/>
