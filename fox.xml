@@ -27,18 +27,14 @@
          OrangeFox fork: upstream neovim/libvterm + a Soong Android.bp. -->
     <project path="external/libvterm" name="external/libvterm" remote="OrangeFox" revision="fox_16.0"/>
 
-    <project path="external/libarchive" name="external/libarchive" remote="OrangeFox"
-             revision="9f1aa0d393d0bc7e74daae0eae647601623de58e"
-             upstream="refs/heads/fox_16.0"/>
-    <project path="external/libfuse3" name="external/libfuse3" remote="OrangeFox"
-             revision="cd2c75b6656c9ecccacb764c682b3ef672ed85b7"
-             upstream="refs/heads/fox_16.0"/>
-    <project path="external/rclone" name="external/rclone" remote="OrangeFox"
-             revision="4818ed09d05f61c628080f16a92a9b390ae7aba3"
-             upstream="refs/heads/fox_16.0"/>
-    <project path="prebuilts/fox-go" name="external/fox-go" remote="OrangeFox"
-             revision="992b0923ec0ae5bead17b84261aad7ee79cee912"
-             upstream="refs/heads/fox_16.0"/>
+    <project path="external/libarchive" name="external/libarchive" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libfuse3" name="external/libfuse3" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/rclone" name="external/rclone" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="prebuilts/fox-go" name="external/fox-go" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="prebuilts/fox-rust" name="external/fox-rust" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="prebuilts/fox-ndk" name="external/fox-ndk" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/fox-cargo" name="external/fox-cargo" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/zip" name="external/zip" remote="OrangeFox" revision="android-16.0"/>
 
     <project path="external/wpa_supplicant_8" name="platform/external/wpa_supplicant_8" remote="aosp" revision="android16-s2-release"/>
     <project path="external/ttyd" name="external/ttyd" remote="OrangeFox" revision="fox_16.0"/>
