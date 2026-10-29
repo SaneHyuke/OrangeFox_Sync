@@ -13,6 +13,8 @@
     <remove-project name="platform/bootable/recovery" />
     <remove-project name="platform/system/core" />
     <remove-project name="platform/external/wpa_supplicant_8" />
+    <remove-project name="platform/external/libvpx" />
+    <remove-project name="platform/external/libwebm" />
 
     <!-- Public OrangeFox recovery (fork of TWRP's bootable/recovery) -->
     <project path="bootable/recovery" name="bootable/Recovery" remote="OrangeFox" revision="fox_16.0"/>
@@ -29,6 +31,8 @@
 
     <project path="external/libarchive" name="external/libarchive" remote="OrangeFox" revision="fox_16.0"/>
     <project path="external/libfuse3" name="external/libfuse3" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libvpx" name="external/libvpx" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libwebm" name="external/libwebm" remote="OrangeFox" revision="fox_16.0"/>
     <project path="external/rclone" name="external/rclone" remote="OrangeFox" revision="fox_16.0"/>
     <project path="prebuilts/fox-go" name="external/fox-go" remote="OrangeFox" revision="fox_16.0"/>
     <project path="prebuilts/fox-rust" name="external/fox-rust" remote="OrangeFox" revision="fox_16.0"/>
