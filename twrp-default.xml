@@ -73,7 +73,7 @@
     <!-- foxcli: the modern Rust `fox` CLI front-end (module "foxcli", stem "fox"),
          required by bootable/recovery (TWRP_REQUIRED_MODULES += foxcli). Replaces
          the legacy `twrp`-symlink CLI. -->
-    <project name="external/foxcli" path="external/foxcli" remote="OrangeFox" revision="master" />
+    <project name="external/foxcli" path="external/foxcli" remote="OrangeFox" revision="fox_16.0" />
 
     <!-- OrangeFox snapshot fork of AOSP android-crates-io: adds recovery_available
          to the foxcli Rust deps (clap/serde_json chains + libc) so the recovery
