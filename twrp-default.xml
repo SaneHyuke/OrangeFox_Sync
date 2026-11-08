@@ -70,14 +70,8 @@
     <!-- Include fake OMAPI for the recovery -->
     <project name="external/se_omapi" path="external/se_omapi" remote="OrangeFox" revision="fox_16.0" />
 
-    <!-- foxcli: the modern Rust `fox` CLI front-end (module "foxcli", stem "fox"),
-         required by bootable/recovery (TWRP_REQUIRED_MODULES += foxcli). Replaces
-         the legacy `twrp`-symlink CLI. -->
-    <project name="external/foxcli" path="external/foxcli" remote="OrangeFox" revision="fox_16.0" />
-
-    <!-- OrangeFox snapshot fork of AOSP android-crates-io: adds recovery_available
-         to the foxcli Rust deps (clap/serde_json chains + libc) so the recovery
-         variant of `fox` links. Replaces the AOSP copy removed above. -->
+    <!-- Retain the platform Rust crate source for non-recovery consumers.
+         Recovery and its fox client use external/fox-cargo instead. -->
     <project name="external/android-crates-io" path="external/rust/android-crates-io" remote="OrangeFox" revision="fox_16.0" />
 
     <!-- Include phh's treble repo for lptools support -->

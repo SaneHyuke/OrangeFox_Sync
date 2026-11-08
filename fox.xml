@@ -15,12 +15,19 @@
     <remove-project name="platform/external/wpa_supplicant_8" />
     <remove-project name="platform/external/libvpx" />
     <remove-project name="platform/external/libwebm" />
+    <remove-project name="platform/external/dnsmasq" />
+    <remove-project name="platform/external/libpng" />
+    <remove-project name="platform/external/fsck_msdos" />
+    <remove-project name="platform/external/newfs_msdos" />
+    <remove-project name="platform/external/exfatprogs" optional="true" />
 
     <!-- Public OrangeFox recovery (fork of TWRP's bootable/recovery) -->
     <project path="bootable/recovery" name="bootable/Recovery" remote="OrangeFox" revision="fox_16.0"/>
 
     <!-- OrangeFox vendor build system -->
     <project path="vendor/recovery" name="vendor/recovery" remote="OrangeFox" revision="main"/>
+
+    <project path="external/pigz" name="platform/external/pigz" remote="aosp" revision="9bc9fa17d499ddde88b77820f6d063e16c0cdd42"/>
 
     <!-- OrangeFox-patched sources -->
     <project path="system/core" name="system/core" remote="OrangeFox" revision="fox_16.0"/>
@@ -29,6 +36,13 @@
          OrangeFox fork: upstream neovim/libvterm + a Soong Android.bp. -->
     <project path="external/libvterm" name="external/libvterm" remote="OrangeFox" revision="fox_16.0"/>
 
+    <project path="external/util-linux" name="external/util-linux" remote="OrangeFox" revision="master"/>
+    <project path="external/fsck_msdos" name="external/fsck_msdos" remote="OrangeFox" revision="master"/>
+    <project path="external/newfs_msdos" name="external/newfs_msdos" remote="OrangeFox" revision="master"/>
+    <project path="external/exfat" name="external/exfat" remote="OrangeFox" revision="master"/>
+    <project path="external/exfatprogs" name="external/exfatprogs" remote="OrangeFox" revision="master"/>
+    <project path="external/dnsmasq" name="external/dnsmasq" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libpng" name="external/libpng" remote="OrangeFox" revision="master"/>
     <project path="external/libarchive" name="external/libarchive" remote="OrangeFox" revision="fox_16.0"/>
     <project path="external/libfuse3" name="external/libfuse3" remote="OrangeFox" revision="fox_16.0"/>
     <project path="external/libvpx" name="external/libvpx" remote="OrangeFox" revision="fox_16.0"/>
@@ -39,6 +53,7 @@
     <project path="prebuilts/fox-ndk" name="external/fox-ndk" remote="OrangeFox" revision="fox_16.0"/>
     <project path="external/fox-cargo" name="external/fox-cargo" remote="OrangeFox" revision="fox_16.0"/>
     <project path="external/zip" name="external/zip" remote="OrangeFox" revision="android-16.0"/>
+    <project path="external/7zip" name="external/7zip" remote="OrangeFox" revision="main"/>
 
     <project path="external/wpa_supplicant_8" name="platform/external/wpa_supplicant_8" remote="aosp" revision="android16-s2-release"/>
     <project path="external/ttyd" name="external/ttyd" remote="OrangeFox" revision="fox_16.0"/>
