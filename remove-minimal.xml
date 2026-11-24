@@ -84,7 +84,6 @@
     <remove-project path="external/cpuinfo" />
     <remove-project path="external/crcalc" />
     <remove-project path="external/crosvm" />
-    <remove-project path="external/curl" />
     <remove-project path="external/dagger2" />
     <remove-project path="external/deqp" />
     <remove-project path="external/deqp-deps/SPIRV-Headers" />

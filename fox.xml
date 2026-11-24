@@ -18,6 +18,7 @@
     <remove-project name="platform/external/exfatprogs" />
     <remove-project name="platform/external/fsck_msdos" />
     <remove-project name="platform/external/newfs_msdos" />
+    <remove-project name="platform/external/curl" />
     <remove-project name="platform/external/libvpx" />
     <remove-project name="platform/external/libwebm" />
 
@@ -59,6 +60,7 @@
     <project path="external/exfatprogs" name="external/exfatprogs" remote="OrangeFox" revision="master"/>
     <project path="external/fsck_msdos" name="external/fsck_msdos" remote="OrangeFox" revision="master"/>
     <project path="external/newfs_msdos" name="external/newfs_msdos" remote="OrangeFox" revision="master"/>
+    <project path="external/curl" name="curl/curl" remote="github" revision="01346829096c61b372692f6dc43ffa778c6caccd"/>
     <project path="external/pigz" name="platform/external/pigz" remote="aosp" revision="9bc9fa17d499ddde88b77820f6d063e16c0cdd42"/>
     <project path="external/util-linux" name="external/util-linux" remote="OrangeFox" revision="master"/>
 
