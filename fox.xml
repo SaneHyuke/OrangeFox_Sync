@@ -19,6 +19,8 @@
     <remove-project name="platform/external/fsck_msdos" />
     <remove-project name="platform/external/newfs_msdos" />
     <remove-project name="platform/external/curl" />
+    <remove-project name="platform/external/mdnsresponder" />
+    <remove-project name="platform/packages/modules/adb" />
     <remove-project name="platform/external/libvpx" />
     <remove-project name="platform/external/libwebm" />
 
@@ -52,6 +54,8 @@
     <project path="external/libuv" name="external/libuv" remote="OrangeFox" revision="fox_16.0"/>
     <project path="external/json-c" name="external/json-c" remote="OrangeFox" revision="fox_16.0"/>
     <project path="external/libwebsockets" name="external/libwebsockets" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/mdnsresponder" name="external/mdnsresponder" remote="OrangeFox" revision="fox_16.0" groups="pdk"/>
+    <project path="packages/modules/adb" name="packages/modules/adb" remote="OrangeFox" revision="fox_16.0" groups="pdk"/>
 
     <!-- Recovery storage and compression tools -->
     <project path="external/7zip" name="external/7zip" remote="OrangeFox" revision="main"/>
