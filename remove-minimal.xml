@@ -84,7 +84,6 @@
     <remove-project path="external/cpuinfo" />
     <remove-project path="external/crcalc" />
     <remove-project path="external/crosvm" />
-    <remove-project path="external/curl" />
     <remove-project path="external/dagger2" />
     <remove-project path="external/deqp" />
     <remove-project path="external/deqp-deps/SPIRV-Headers" />
@@ -116,7 +115,6 @@
     <remove-project path="external/flashrom" />
     <remove-project path="external/flatbuffers" />
     <remove-project path="external/fonttools" />
-    <remove-project path="external/fsck_msdos" />
     <remove-project path="external/FP16" />
     <remove-project path="external/FXdiv" />
     <remove-project path="external/gemmlowp" />
@@ -246,7 +244,6 @@
     <remove-project path="external/naver-fonts" />
     <remove-project path="external/neon_2_sse" />
     <remove-project path="external/neven" />
-    <remove-project path="external/newfs_msdos" />
     <remove-project path="external/nist-pkits" />
     <remove-project path="external/nist-sip" />
     <remove-project path="external/oauth" />
