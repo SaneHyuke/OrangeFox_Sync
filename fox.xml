@@ -1,45 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+     OrangeFox-specific manifest layer.
+
+     Everything OrangeFox adds on top of the TWRP base lives here: the OrangeFox
+     recovery/vendor trees, OrangeFox-patched sources, OrangeFox extras, and the
+     reference device trees. The OrangeFox remote is declared in twrp-default.xml
+     (which includes this file), so it is available to every project below.
+-->
 <manifest>
 
-<!-- OrangeFox Recovery Manifest -->
-<!-- Oreo | 2018-2019 | R10.0 -->
-
-<remote name="fox" fetch="https://gitlab.com/OrangeFox/" revision="R10.0" />
-
-<!-- Remove unused projects -->
+    <!-- Replace AOSP projects with their OrangeFox counterparts -->
     <remove-project name="platform/bootable/recovery" />
-    <remove-project name="android_build"/>
-    <!--remove-project name="android_external_f2fs-tools"/-->
-    <remove-project name="android"/>    
-    <remove-project name="platform/external/dlmalloc"/>    
+    <remove-project name="platform/system/core" />
+    <remove-project name="platform/external/wpa_supplicant_8" />
+    <remove-project name="platform/external/dnsmasq" />
+    <remove-project name="platform/external/libpng" />
+    <remove-project name="platform/external/exfatprogs" />
+    <remove-project name="platform/external/fsck_msdos" />
+    <remove-project name="platform/external/newfs_msdos" />
+    <remove-project name="platform/external/curl" />
+    <remove-project name="platform/external/mdnsresponder" />
+    <remove-project name="platform/packages/modules/adb" />
+    <remove-project name="platform/external/libvpx" />
+    <remove-project name="platform/external/libwebm" />
 
-<!-- Add forked projects -->
-    <project name="bootable/recovery" path="bootable/recovery" remote="fox" revision="fox_9.0" />
-    <project name="vendor/recovery" path="vendor/recovery" remote="fox" revision="master" />
-    <project name="build/make" path="build/make" revision="fox_8.1" remote="fox" >
-        <copyfile src="core/root.mk" dest="Makefile" />
-        <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
-        <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
-        <linkfile src="core" dest="build/core" />
-        <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
-        <linkfile src="target" dest="build/target" />
-        <linkfile src="tools" dest="build/tools" />
-    </project>
-    <project name="platform/external/dlmalloc" path="external/dlmalloc" remote="fox" />
-    <!--project name="f2fs-tools" path="external/f2fs-tools" remote="fox" /-->
+    <!-- Recovery development branch -->
+    <project path="bootable/recovery" name="Recovery" remote="Testing" revision="fox_16.0-new"/>
 
-<!-- The following directories are actually needed from android_frameworks_base (for FBE decryption)
-     * frameworks/base/core/java/android/content   (~4MB)
-     * frameworks/base/core/java/android/security  (<1MB) -->
-    <!--project path="TeamWin/.repo/frameworks/base" name="android_frameworks_base" remote="omnirom" revision="android-8.1" clone-depth="1" >
-        <linkfile src="core/java/android/content" dest="frameworks/base/core/java/android/content" />
-        <linkfile src="core/java/android/security" dest="frameworks/base/core/java/android/security" />
-    </project-->
+    <!-- OrangeFox vendor build system -->
+    <project path="vendor/recovery" name="vendor/recovery" remote="OrangeFox" revision="fox_16.0-new"/>
 
-<!-- qcom -->
-    <project path="device/qcom/common" name="TeamWin/android_device_qcom_common" remote="github" revision="android-8.0" />
+    <!-- OrangeFox-patched sources -->
+    <project path="system/core" name="system/core" remote="OrangeFox" revision="fox_16.0-new"/>
 
-<!-- busybox -->
-    <project path="external/busybox" name="omnirom/android_external_busybox" remote="github" revision="android-8.1" />
+    <!-- Terminal emulator (libvterm) for the recovery's in-UI terminal.
+         OrangeFox fork: upstream neovim/libvterm + a Soong Android.bp. -->
+    <project path="external/libvterm" name="external/libvterm" remote="OrangeFox" revision="fox_16.0"/>
+
+    <project path="external/libpng" name="external/libpng" remote="OrangeFox" revision="master"/>
+    <project path="external/libarchive" name="external/libarchive" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libfuse3" name="external/libfuse3" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libvpx" name="external/libvpx" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libwebm" name="external/libwebm" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/rclone" name="external/rclone" remote="OrangeFox" revision="fox_16.0-new"/>
+    <project path="prebuilts/fox-go" name="external/fox-go" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="prebuilts/fox-rust" name="external/fox-rust" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="prebuilts/fox-ndk" name="external/fox-ndk" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/fox-cargo" name="external/fox-cargo" remote="OrangeFox" revision="fox_16.0-new"/>
+    <project path="external/zip" name="external/zip" remote="OrangeFox" revision="android-16.0"/>
+
+    <project path="external/wpa_supplicant_8" name="external/wpa_supplicant_8" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/ttyd" name="external/ttyd" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libuv" name="external/libuv" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/json-c" name="external/json-c" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/libwebsockets" name="external/libwebsockets" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/mdnsresponder" name="external/mdnsresponder" remote="OrangeFox" revision="fox_16.0" groups="pdk"/>
+    <project path="packages/modules/adb" name="packages/modules/adb" remote="OrangeFox" revision="fox_16.0" groups="pdk"/>
+
+    <!-- Recovery storage and compression tools -->
+    <project path="external/7zip" name="external/7zip" remote="OrangeFox" revision="main"/>
+    <project path="external/dnsmasq" name="external/dnsmasq" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="external/exfat" name="external/exfat" remote="OrangeFox" revision="master"/>
+    <project path="external/exfatprogs" name="external/exfatprogs" remote="OrangeFox" revision="master"/>
+    <project path="external/fsck_msdos" name="external/fsck_msdos" remote="OrangeFox" revision="master"/>
+    <project path="external/newfs_msdos" name="external/newfs_msdos" remote="OrangeFox" revision="master"/>
+    <project path="external/curl" name="curl/curl" remote="github" revision="01346829096c61b372692f6dc43ffa778c6caccd"/>
+    <project path="external/pigz" name="platform/external/pigz" remote="aosp" revision="9bc9fa17d499ddde88b77820f6d063e16c0cdd42"/>
+    <project path="external/util-linux" name="external/util-linux" remote="OrangeFox" revision="master"/>
+
+    <project path="device/orangefox/fox_emulator" name="android_device_orangefox_emulator" remote="Testing" revision="fox_16.0-new"/>
+
+    <!-- Mondrian device and shared Qualcomm platform configuration -->
+    <project path="device/xiaomi/mondrian" name="device/mondrian" remote="OrangeFox" revision="fox_16.0"/>
+    <project path="device/xiaomi/sm84xx-common" name="device/sm84xx-common" remote="OrangeFox" revision="fox_16.0"/>
 
 </manifest>
